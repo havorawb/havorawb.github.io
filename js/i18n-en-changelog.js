@@ -3,6 +3,9 @@
 // Al publicar una versión nueva: sumar acá el título (changelog-tag) y cada cambio en inglés; si falta, se ve en
 // español. Las versiones anteriores a la 4.0 no tienen traducción y van dentro de <div data-i18n-es-only>.
 window.HV_EN = Object.assign(window.HV_EN || {}, {
+  // v5.5.1
+  "Sin sangría al empezar capítulo o escena": "No indent at the start of a chapter or scene",
+  "Maquetación: nueva opción «Sin sangría al empezar capítulo o escena», junto a la sangría de primera línea. El primer párrafo de cada capítulo y el que sigue a cada separador de escena van al margen, como en los libros impresos. Vale para PDF, EPUB, Word y ODT.": "Layout: new option “No indent at the start of a chapter or scene”, next to first-line indent. The first paragraph of each chapter and the one after each scene break start at the margin, as in printed books. Works for PDF, EPUB, Word and ODT.",
   // v5.5.0
   "Modo lector Continuo y Libro, sesión de escritura, revisión de continuidad, franja Hoy, razas alienígenas, escudos y listas configurables": "Continuous and Book reader modes, writing sessions, continuity check, the Today strip, alien races, coats of arms and configurable lists",
   "Sesión de escritura: elige cuánto tiempo (25, 45 o 60 minutos, o sin límite) y una meta de palabras, y la pantalla queda solo con tu texto. Al terminar ves un resumen con las palabras, el tiempo, tu ritmo y los capítulos que tocaste. Reemplaza al Modo foco, y en Estadísticas ves tus sesiones y a qué hora escribes mejor.": "Writing session: choose how long (25, 45 or 60 minutes, or no limit) and a word goal, and the screen shows only your text. When you finish you see a summary with your words, time, pace and the chapters you touched. It replaces Focus mode, and in Statistics you can see your sessions and the time of day you write best.",
