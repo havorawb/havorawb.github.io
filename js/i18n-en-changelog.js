@@ -3,6 +3,9 @@
 // Al publicar una versión nueva: sumar acá el título (changelog-tag) y cada cambio en inglés; si falta, se ve en
 // español. Las versiones anteriores a la 4.0 no tienen traducción y van dentro de <div data-i18n-es-only>.
 window.HV_EN = Object.assign(window.HV_EN || {}, {
+  // v5.6.1
+  "Colaboración en inglés": "Collaboration in English",
+  "Colaboración con Havora en inglés: las secciones que puede cambiar cada persona, «Changed a paragraph» y el botón «Accept» de cada cambio ya salen en inglés (antes, en español o como «OK»).": "Collaboration with Havora in English: the sections each person can change, “Changed a paragraph” and the “Accept” button on each change now show in English (before, in Spanish or as “OK”).",
   // v5.6.0
   "Colaboración, obra compartida y libros de imágenes": "Collaboration, shared works and picture books",
   "Colaboración: trabaja una obra con hasta 5 personas, gratis y sin servidores. Cada una escribe en su propia copia y te manda propuestas por Google Drive o en un archivo. Tú las revisas sobre tu obra, con lo agregado subrayado y lo quitado tachado, y eliges qué aceptar, cambio por cambio. Decides qué puede cambiar cada persona, y con «Marcas de autor» ves qué párrafos vinieron de cada una.": "Collaboration: work on a book with up to 5 people, free and without servers. Each one writes in their own copy and sends you proposals through Google Drive or as a file. You review them on your work, with what was added underlined and what was removed crossed out, and choose what to accept, change by change. You decide what each person can change, and with “Author marks” you see which paragraphs came from each one.",
