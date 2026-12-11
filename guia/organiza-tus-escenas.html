@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planifica tus escenas — Guía de Havora</title>
+<meta name="description" content="Una ficha por escena: en qué capítulo va, dónde pasa, quién la cuenta, qué trama avanza y qué conflicto tiene. Después la escribes en el Manuscrito con un clic.">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4f1;--bg2:#ffffff;--bg3:#f0eff9;--accent:#5c6bc0;--accent-h:#7e57c2;--text:#1a1832;--text2:#4a4866;--muted:#7a788f;--border:#e2e0ef;--sidebar:#1a1832;--r:12px;--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0e1a;--bg2:#1a1832;--bg3:#221f38;--accent:#7c88d4;--accent-h:#9b83da;--text:#eceaf8;--text2:#b0adc8;--muted:#8c89a8;--border:#2d2a4a}}
+:root[data-theme=dark]{--bg:#0f0e1a;--bg2:#1a1832;--bg3:#221f38;--accent:#7c88d4;--accent-h:#9b83da;--text:#eceaf8;--text2:#b0adc8;--muted:#8c89a8;--border:#2d2a4a}
+:root[data-theme=light]{--bg:#f5f4f1;--bg2:#ffffff;--bg3:#f0eff9;--accent:#5c6bc0;--text:#1a1832;--text2:#4a4866;--muted:#7a788f;--border:#e2e0ef}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:1rem}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-h)}
+
+nav{background:var(--sidebar);border-bottom:1px solid rgba(255,255,255,.06);padding:14px 0;position:sticky;top:0;z-index:100}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:0 24px;gap:16px}
+.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--sans);font-size:1.05rem;font-weight:700;letter-spacing:.03em;text-decoration:none}
+.wf-icon{width:32px;height:32px;flex-shrink:0;display:block}
+.btn-nav-back{color:rgba(255,255,255,.55);font-size:.84rem;font-weight:500;padding:6px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.1);transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-nav-back:hover{color:#fff;border-color:rgba(255,255,255,.25)}
+
+.doc{max-width:760px;margin:0 auto;padding:60px 24px 40px}
+.doc-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.doc-title{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin-bottom:14px;color:var(--text);text-wrap:balance}
+.doc-sub{font-size:1rem;color:var(--text2);margin-bottom:8px;line-height:1.7;max-width:620px}
+.doc-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:20px 0 44px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.doc-meta span{display:inline-flex;align-items:center;gap:6px}
+
+.g-step{display:flex;flex-direction:column;gap:18px;margin-bottom:56px}
+.g-step-num{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.g-step h2{font-family:var(--serif);font-size:1.5rem;font-weight:700;letter-spacing:-.01em;color:var(--text);margin:2px 0 4px;line-height:1.25}
+.g-step p{font-size:.97rem;color:var(--text2);line-height:1.75;max-width:640px}
+.g-step p+p{margin-top:10px}
+.g-shot{margin:6px auto 0;max-width:680px;width:100%}
+/* barra de ventana estilo Windows (Havora solo existe para Windows y Android): título a la izquierda, minimizar/maximizar/cerrar a la derecha */
+.g-chrome{background:var(--sidebar);border-radius:10px 10px 0 0;height:30px;padding-left:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.08);border-bottom:none;color:rgba(255,255,255,.72)}
+.g-title{font-size:.7rem;letter-spacing:.01em}
+.g-win{display:flex;height:100%}
+.g-win i{position:relative;display:block;width:40px;height:100%}
+.g-min::before{content:"";position:absolute;left:15px;top:50%;width:10px;height:1px;background:currentColor}
+.g-max::before{content:"";position:absolute;left:15px;top:50%;width:8px;height:8px;margin-top:-5px;border:1px solid currentColor;border-radius:1.5px}
+.g-close::before,.g-close::after{content:"";position:absolute;left:14px;top:50%;width:12px;height:1px;background:currentColor;transform:rotate(45deg)}
+.g-close::after{transform:rotate(-45deg)}
+
+.g-imgwrap{border:1px solid rgba(255,255,255,.08);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;background:var(--bg3);box-shadow:0 16px 40px -20px rgba(0,0,0,.35)}
+.g-imgwrap img{width:100%;height:auto;display:block}
+.g-shots-pair{display:flex;gap:16px;flex-wrap:wrap;max-width:680px;margin:6px auto 0}
+.g-shots-pair .g-shot{flex:1 1 300px;max-width:none;margin:0}
+
+.g-tip{background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 var(--r) var(--r) 0;margin:0 0 44px;font-size:.9rem;color:var(--text2);line-height:1.65;max-width:640px}
+.g-tip b{color:var(--text)}
+
+.g-cta{max-width:680px;margin:8px auto 0;padding:36px 32px;border-radius:16px;background:var(--bg3);text-align:center}
+.g-cta h3{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.g-cta p{font-size:.92rem;color:var(--text2);margin-bottom:20px}
+.btn-primary{background:var(--accent);color:#fff!important;font-weight:600;font-size:.9rem;padding:12px 24px;border-radius:7px;border:none;cursor:pointer;transition:background .15s,transform .15s;display:inline-block}
+.btn-primary:hover{background:var(--accent-h);transform:translateY(-1px)}
+
+.g-more{max-width:680px;margin:56px auto 0;padding-top:28px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.88rem}
+.g-more a{color:var(--text2);font-weight:600}
+.g-more a:hover{color:var(--accent)}
+
+@media(max-width:640px){.doc{padding:40px 18px 30px}.g-cta{padding:28px 20px}}
+</style>
+<style>
+/* Guía paso a paso (11-dic-2026): pasos numerados con captura y números sobre la pantalla */
+.doc{max-width:860px}
+.g-step p,.g-list{max-width:700px}
+.g-list{margin:4px 0 0;padding:0;list-style:none;counter-reset:g}
+.g-list li{counter-increment:g;position:relative;padding:0 0 12px 46px;font-size:.98rem;color:var(--text2);line-height:1.7}
+.g-list li::before{content:counter(g);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:#e8590c;color:#fff;font:700 .9rem/30px var(--sans);text-align:center}
+.g-list li b{color:var(--text)}
+.g-list .bi{font-size:.95em;color:var(--text)}
+.g-shot{max-width:none;margin-top:10px}
+.g-shot img{cursor:zoom-in}
+.g-hint{font-size:.85rem;color:var(--muted);margin-top:-6px}
+.g-toc{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 44px}
+.g-toc a{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg3);color:var(--text2)}
+.g-toc a:hover{color:var(--accent)}
+.g-zoom{position:fixed;inset:0;background:rgba(10,9,20,.88);display:none;align-items:center;justify-content:center;z-index:500;cursor:zoom-out;padding:16px}
+.g-zoom.show{display:flex}
+.g-zoom img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/stores.css">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="wf-icon logo-svg" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="7" fill="#5c6bc0"/>
+        <path d="M5,18 Q5,5 18,5 Q31,5 31,18 Z" fill="white"/>
+        <ellipse cx="12.5" cy="11.5" rx="4" ry="5.5" fill="#5c6bc0" opacity="0.65"/>
+        <ellipse cx="23" cy="12.5" rx="3.5" ry="4.5" fill="#5c6bc0" opacity="0.65"/>
+        <line x1="5" y1="18" x2="31" y2="18" stroke="rgba(255,255,255,.35)" stroke-width="0.8"/>
+        <path d="M3.5,20.5 L32.5,20.5 L29,26.5 L7,26.5 Z" fill="white"/>
+        <path d="M3.5,20.5 Q0.5,21.5 2,25 L7,26.5 Z" fill="white"/>
+        <rect x="13.5" y="26.5" width="9" height="5.5" rx="1" fill="white"/>
+        <rect x="9.5" y="32" width="17" height="3.5" rx="1.5" fill="white"/>
+      </svg>
+      <img class="wf-icon logo-png" src="../assets/logo.png" alt="" style="display:none;border-radius:7px">
+      Havora
+    </a>
+    <div style="display:flex;align-items:center;gap:10px"><span data-lang-switch></span><a href="index.html" class="btn-nav-back">← Toda la guía</a></div>
+  </div>
+</nav>
+<div class="doc">
+  <div class="doc-eyebrow">ESCENAS</div>
+  <h1 class="doc-title">Planifica tus escenas</h1>
+  <p class="doc-sub">Una ficha por escena: en qué capítulo va, dónde pasa, quién la cuenta, qué trama avanza y qué conflicto tiene. Después la escribes en el Manuscrito con un clic.</p>
+  <div class="doc-meta"><span>📖 10 min de lectura</span><span>🧭 8 pasos</span><span>🖥️ Capturas reales de la app</span></div>
+  <div class="g-toc" role="navigation" aria-label="Pasos"><a href="#paso-1">1. Crea una escena</a><a href="#paso-2">2. Completa su ficha</a><a href="#paso-3">3. Escríbela en el Manuscrito</a><a href="#paso-4">4. Filtra las escenas</a><a href="#paso-5">5. Busca una escena</a><a href="#paso-6">6. Ordénalas a tu manera</a><a href="#paso-7">7. Míralas en una línea de tiempo</a><a href="#paso-8">8. Fija o elimina una escena</a></div>
+<div class="g-step" id="paso-1"><div class="g-step-num">PASO 1</div><h2>Crea una escena</h2><ol class="g-list"><li>Entra a <b>Escenas</b> en el menú de la izquierda.</li><li>Haz clic en el botón <b>Nueva escena</b> (abajo a la derecha; en el centro mientras la sección esté vacía).</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-1.webp" data-src-en="../assets/guia/escenas-1-en.webp" alt="Crea una escena" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-2"><div class="g-step-num">PASO 2</div><h2>Completa su ficha</h2><ol class="g-list"><li>Escribe el <b>Título</b> y completa los campos que quieras (ver la lista de abajo).</li><li>En <b>Personajes que intervienen</b> y <b>Wiki que interviene</b>, haz clic en cada chip para marcarlo (aparece un ✓); otro clic lo desmarca.</li><li>No hace falta guardar: la ficha se guarda sola al rato de dejar de escribir. Arriba, a la derecha del nombre, dice <b>Guardando…</b> y después <b>Guardado</b>.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-2.webp" data-src-en="../assets/guia/escenas-2-en.webp" alt="Completa su ficha" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-3"><div class="g-step-num">PASO 3</div><h2>Escríbela en el Manuscrito</h2><ol class="g-list"><li>En la ficha, debajo de <b>Capítulo</b>, un aviso de color dice en qué capítulo está planificada la escena y si ya tiene texto.</li><li>Haz clic en <b>Escribir en el Manuscrito</b> (o <b>Ir al texto</b>, si ya tiene texto): se abre ese capítulo, listo para escribir.</li><li><b>Duplicar</b> y <b>Eliminar</b> están en <b>Más acciones</b>, arriba a la derecha del nombre.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-3.webp" data-src-en="../assets/guia/escenas-3-en.webp" alt="Escríbela en el Manuscrito" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-4"><div class="g-step-num">PASO 4</div><h2>Filtra las escenas</h2><ol class="g-list"><li>Arriba a la derecha, haz clic en <b>Filtros</b>.</li><li>Elige un <b>Tipo de escena</b>, un <b>Capítulo</b>, una <b>Subtrama</b> o un <b>Punto de vista</b> (se pueden combinar). El botón muestra cuántos filtros hay activos.</li><li>Para ver todo de nuevo, pulsa <b>Limpiar filtros</b>.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-4.webp" data-src-en="../assets/guia/escenas-4-en.webp" alt="Filtra las escenas" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-5"><div class="g-step-num">PASO 5</div><h2>Busca una escena</h2><ol class="g-list"><li>Arriba a la derecha, al final de la barra (después de los botones de vista), haz clic en <b>Buscar (Ctrl K)</b>.</li><li>Se abre el buscador general ya filtrado por <b>Escenas</b>: escribe parte del título o de una etiqueta.</li><li>Haz clic en un resultado (o elígelo con las flechas y pulsa Enter) para abrir su ficha.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-5.webp" data-src-en="../assets/guia/escenas-5-en.webp" alt="Busca una escena" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-6"><div class="g-step-num">PASO 6</div><h2>Ordénalas a tu manera</h2><ol class="g-list"><li>Haz clic en el menú de orden (al lado de Filtros) y elige <b>Nombre A-Z</b>, <b>Nombre Z-A</b>, <b>Por tipo</b> u <b>Orden manual</b>.</li><li>Para reordenarlas a mano, elige <b>Orden manual</b> y arrastra las tarjetas en la Cuadrícula.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-6.webp" data-src-en="../assets/guia/escenas-6-en.webp" alt="Ordénalas a tu manera" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-7"><div class="g-step-num">PASO 7</div><h2>Míralas en una línea de tiempo</h2><ol class="g-list"><li>Arriba a la derecha, haz clic en <b>Línea de tiempo</b>.</li><li>Las escenas aparecen en orden, una detrás de otra. Haz clic en una para abrir su ficha.</li><li>Para volver a las tarjetas, haz clic en <b>Cuadrícula</b>.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-7.webp" data-src-en="../assets/guia/escenas-7-en.webp" alt="Míralas en una línea de tiempo" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+<div class="g-step" id="paso-8"><div class="g-step-num">PASO 8</div><h2>Fija o elimina una escena</h2><ol class="g-list"><li>Para fijarla arriba de la grilla: pasa el mouse sobre su tarjeta y haz clic en el pin. Otro clic la quita de fijados.</li><li>Para eliminarla: pasa el mouse sobre la tarjeta y haz clic en la papelera (o abre la escena y pulsa <b>Más acciones</b> → <b>Eliminar</b>, arriba a la derecha del nombre). Confirma; justo después aparece <b>Deshacer</b>.</li></ol><div class="g-shot"><div class="g-chrome"><span class="g-title">Havora</span><span class="g-win" aria-hidden="true"><i class="g-min"></i><i class="g-max"></i><i class="g-close"></i></span></div><div class="g-imgwrap"><img src="../assets/guia/escenas-8.webp" data-src-en="../assets/guia/escenas-8-en.webp" alt="Fija o elimina una escena" loading="lazy"></div></div><p class="g-hint">Los números naranjas de la captura marcan dónde se hace cada paso. Haz clic en la imagen para verla más grande.</p></div>
+  <div class="g-tip">💡 Cada escena que creas aparece también en la Escaleta, en su capítulo y con sus tramas.</div>
+  <div class="g-cta"><h3>Escribe la novela que llevas años imaginando</h3><p>Havora es gratis para empezar, 100% offline — tus historias, siempre tuyas.</p><a href="https://apps.microsoft.com/detail/9NND2741FJHK" class="btn-primary" target="_blank" rel="noopener">Consíguelo en Microsoft Store</a> <a href="https://play.google.com/store/apps/details?id=com.havora.wb" class="play-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.2v5.6l4.4-2.8z" fill="currentColor"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg> Google Play</a></div>
+  <div class="g-more"><a href="index.html">← Toda la guía</a><a href="arma-tu-escaleta.html">Siguiente: Mira tu novela escena por escena →</a></div>
+</div>
+<div class="g-zoom" id="gZoom" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+<script>
+// Clic en una captura: se ve a pantalla completa; clic o Esc para cerrar.
+(function () {
+  var z = document.getElementById('gZoom'), zi = z.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest && e.target.closest('.g-shot img');
+    if (img) { zi.src = img.currentSrc || img.src; zi.alt = img.alt; z.classList.add('show'); return; }
+    if (z.classList.contains('show')) z.classList.remove('show');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('show'); });
+})();
+</script>
+<!-- Idioma (español / inglés): ver js/i18n.js. Los textos de la guía en inglés: js/i18n-en-guia.js (lo arma scripts/guides/build.mjs) -->
+<script src="../js/i18n-en.js"></script>
+<script src="../js/i18n-en-guia.js"></script>
+<script src="../js/i18n.js"></script>
+</body>
+</html>
