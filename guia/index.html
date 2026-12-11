@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guía de Havora — aprende a usar cada función, paso a paso</title>
-<meta name="description" content="Guía ilustrada de Havora: cómo escribir tu novela, crear personajes, dibujar tu mapa, promocionar tu obra y exportar tu libro terminado.">
+<meta name="description" content="Guías con capturas reales de la app. Cada paso te dice dónde hacer clic: los números naranjas de cada imagen marcan el lugar exacto.">
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,18 +72,38 @@ nav{background:var(--sidebar);border-bottom:1px solid rgba(255,255,255,.06);padd
 @media(max-width:640px){.doc{padding:40px 18px 30px}.g-cta{padding:28px 20px}}
 </style>
 <style>
+/* Guía paso a paso (11-dic-2026): pasos numerados con captura y números sobre la pantalla */
+.doc{max-width:860px}
+.g-step p,.g-list{max-width:700px}
+.g-list{margin:4px 0 0;padding:0;list-style:none;counter-reset:g}
+.g-list li{counter-increment:g;position:relative;padding:0 0 12px 46px;font-size:.98rem;color:var(--text2);line-height:1.7}
+.g-list li::before{content:counter(g);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:#e8590c;color:#fff;font:700 .9rem/30px var(--sans);text-align:center}
+.g-list li b{color:var(--text)}
+.g-list .bi{font-size:.95em;color:var(--text)}
+.g-shot{max-width:none;margin-top:10px}
+.g-shot img{cursor:zoom-in}
+.g-hint{font-size:.85rem;color:var(--muted);margin-top:-6px}
+.g-toc{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 44px}
+.g-toc a{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg3);color:var(--text2)}
+.g-toc a:hover{color:var(--accent)}
+.g-zoom{position:fixed;inset:0;background:rgba(10,9,20,.88);display:none;align-items:center;justify-content:center;z-index:500;cursor:zoom-out;padding:16px}
+.g-zoom.show{display:flex}
+.g-zoom img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/stores.css">
+<style>
 .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
 .g-card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .g-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px -18px rgba(0,0,0,.3)}
 .g-card-img{aspect-ratio:16/10;overflow:hidden;background:var(--bg3)}
-.g-card-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.g-card-img img{width:100%;height:100%;object-fit:cover;object-position:left top}
 .g-card-body{padding:18px 20px 22px}
 .g-card-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .g-card-body h3{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.3}
 .g-card-body p{font-size:.85rem;color:var(--text2);line-height:1.6}
 @media(max-width:640px){.g-grid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="../css/stores.css">
 </head>
 <body>
 <nav>
@@ -108,34 +128,51 @@ nav{background:var(--sidebar);border-bottom:1px solid rgba(255,255,255,.06);padd
 </nav>
 <div class="doc" style="max-width:900px">
   <div class="doc-eyebrow">GUÍA DE HAVORA</div>
-  <h1 class="doc-title">Aprende a usar cada función, paso a paso</h1>
-  <p class="doc-sub">Capturas reales de la app, con la obra de ejemplo que ya trae Havora — sin inventar nada. Vamos sumando una entrada nueva de a poco.</p>
-  <div class="doc-meta" style="margin-bottom:36px"><span>🧭 5 guías por ahora</span><span>➕ Se agregan más seguido</span></div>
+  <h1 class="doc-title">Aprende a usar Havora, paso a paso</h1>
+  <p class="doc-sub">Guías con capturas reales de la app. Cada paso te dice dónde hacer clic: los números naranjas de cada imagen marcan el lugar exacto.</p>
+  <div class="doc-meta" style="margin-bottom:36px"><span>🧭 9 guías</span><span>🖥️ Capturas reales de la app</span></div>
   <div class="g-grid">
 <a href="escribe-tu-novela.html" class="g-card">
-    <div class="g-card-img"><img src="../assets/guia/ms-editor.webp" data-src-en="../assets/guia/ms-editor-en.webp" alt="Escribe tu novela, capítulo a capítulo" loading="lazy"></div>
-    <div class="g-card-body"><div class="g-card-eyebrow">GUÍA · MANUSCRITO</div><h3>Escribe tu novela, capítulo a capítulo</h3><p>El editor de Havora es el centro de la app: capítulos, escenas, corrector ortográfico offline y exportación a los formatos que de verdad se usan para publicar — todo en un mismo lugar, sin depender de internet.</p></div>
+    <div class="g-card-img"><img src="../assets/guia/manuscrito-1.webp" data-src-en="../assets/guia/manuscrito-1-en.webp" alt="Escribe tu novela, capítulo a capítulo" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">MANUSCRITO</div><h3>Escribe tu novela, capítulo a capítulo</h3><p>Crea capítulos, ordénalos, busca y reemplaza, comenta y recupera versiones anteriores.</p></div>
+  </a>
+<a href="sigue-tus-tramas.html" class="g-card">
+    <div class="g-card-img"><img src="../assets/guia/tramas-1.webp" data-src-en="../assets/guia/tramas-1-en.webp" alt="Sigue cada trama de tu historia" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">TRAMAS</div><h3>Sigue cada trama de tu historia</h3><p>Crea tramas, marca la principal, elige dónde empiezan y terminan, y fíltralas por estado.</p></div>
+  </a>
+<a href="organiza-tus-escenas.html" class="g-card">
+    <div class="g-card-img"><img src="../assets/guia/escenas-1.webp" data-src-en="../assets/guia/escenas-1-en.webp" alt="Planifica tus escenas" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">ESCENAS</div><h3>Planifica tus escenas</h3><p>Crea escenas, complétalas, filtra, busca, ordena y pasa a escribirlas.</p></div>
+  </a>
+<a href="arma-tu-escaleta.html" class="g-card">
+    <div class="g-card-img"><img src="../assets/guia/escaleta-4.webp" data-src-en="../assets/guia/escaleta-4-en.webp" alt="Mira tu novela escena por escena" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">ESCALETA</div><h3>Mira tu novela escena por escena</h3><p>La tabla de escenas, el mapa por actos, los carriles de cada trama y exportar.</p></div>
   </a>
 <a href="crea-personajes.html" class="g-card">
-    <div class="g-card-img"><img src="../assets/guia/char-grid.webp" data-src-en="../assets/guia/char-grid-en.webp" alt="Da vida a tus personajes" loading="lazy"></div>
-    <div class="g-card-body"><div class="g-card-eyebrow">GUÍA · PERSONAJES</div><h3>Da vida a tus personajes</h3><p>De la idea en tu cabeza a una ficha completa: rasgos físicos, personalidad, relaciones — y un retrato armado por capas, sin subir ninguna foto.</p></div>
+    <div class="g-card-img"><img src="../assets/guia/personajes-2.webp" data-src-en="../assets/guia/personajes-2-en.webp" alt="Da vida a tus personajes" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">PERSONAJES</div><h3>Da vida a tus personajes</h3><p>Crea la ficha, ponle foto, suma relaciones y mira dónde aparece cada uno.</p></div>
   </a>
 <a href="dibuja-tu-mapa.html" class="g-card">
-    <div class="g-card-img"><img src="../assets/guia/map-edit-empty.webp" data-src-en="../assets/guia/map-edit-empty-en.webp" alt="Dibuja el mapa de tu mundo" loading="lazy"></div>
-    <div class="g-card-body"><div class="g-card-eyebrow">GUÍA · MAPA DEL MUNDO</div><h3>Dibuja el mapa de tu mundo</h3><p>Locaciones, personajes y rutas sobre un lienzo que pintas tú mismo, sin depender de ninguna imagen externa.</p></div>
-  </a>
-<a href="promociona-tu-obra.html" class="g-card">
-    <div class="g-card-img"><img src="../assets/guia/promo-templates.webp" data-src-en="../assets/guia/promo-templates-en.webp" alt="Promociona tu obra en redes" loading="lazy"></div>
-    <div class="g-card-body"><div class="g-card-eyebrow">GUÍA · PROMOCIÓN</div><h3>Promociona tu obra en redes</h3><p>Imágenes para Instagram, TikTok, Pinterest y el resto, armadas con lo que ya tiene tu obra — sin abrir ningún programa de diseño aparte.</p></div>
+    <div class="g-card-img"><img src="../assets/guia/mapas-6.webp" data-src-en="../assets/guia/mapas-6-en.webp" alt="Dibuja el mapa de tu mundo" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">MAPAS</div><h3>Dibuja el mapa de tu mundo</h3><p>Pinta la tierra, pon ciudades, etiquetas y rutas, y velo como mapa de fantasía.</p></div>
   </a>
 <a href="exporta-tu-libro.html" class="g-card">
-    <div class="g-card-img"><img src="../assets/guia/ms-export.webp" data-src-en="../assets/guia/ms-export-en.webp" alt="Exporta tu libro terminado" loading="lazy"></div>
-    <div class="g-card-body"><div class="g-card-eyebrow">GUÍA · EXPORTAR</div><h3>Exporta tu libro terminado</h3><p>De manuscrito a libro real: maquetación editorial, letra capital y todo lo que va antes y después del texto — en PDF y EPUB.</p></div>
+    <div class="g-card-img"><img src="../assets/guia/maquetacion-3.webp" data-src-en="../assets/guia/maquetacion-3-en.webp" alt="Exporta tu libro terminado" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">MAQUETACIÓN</div><h3>Exporta tu libro terminado</h3><p>Copia de trabajo, lectores beta o libro terminado: interior, páginas del libro, tapa y exportar.</p></div>
+  </a>
+<a href="promociona-tu-obra.html" class="g-card">
+    <div class="g-card-img"><img src="../assets/guia/promocion-3.webp" data-src-en="../assets/guia/promocion-3-en.webp" alt="Promociona tu obra en redes" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">PROMOCIÓN</div><h3>Promociona tu obra en redes</h3><p>Plantillas con tu portada, capas, carruseles, exportar y calendario de publicaciones.</p></div>
+  </a>
+<a href="configura-havora.html" class="g-card">
+    <div class="g-card-img"><img src="../assets/guia/configuracion-1.webp" data-src-en="../assets/guia/configuracion-1-en.webp" alt="Configura Havora y cuida tus datos" loading="lazy"></div>
+    <div class="g-card-body"><div class="g-card-eyebrow">CONFIGURACIÓN</div><h3>Configura Havora y cuida tus datos</h3><p>Tema y colores, idioma, Google Drive, copias de seguridad, listas y licencia.</p></div>
   </a>
   </div>
 </div>
-<!-- Idioma (español / inglés): ver js/i18n.js -->
+<!-- Idioma (español / inglés): ver js/i18n.js. Los textos de la guía en inglés: js/i18n-en-guia.js (lo arma scripts/guides/build.mjs) -->
 <script src="../js/i18n-en.js"></script>
+<script src="../js/i18n-en-guia.js"></script>
 <script src="../js/i18n.js"></script>
 </body>
 </html>
