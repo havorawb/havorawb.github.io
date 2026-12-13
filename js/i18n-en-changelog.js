@@ -3,6 +3,16 @@
 // Al publicar una versión nueva: sumar acá el título (changelog-tag) y cada cambio en inglés; si falta, se ve en
 // español. Las versiones anteriores a la 4.0 no tienen traducción y van dentro de <div data-i18n-es-only>.
 window.HV_EN = Object.assign(window.HV_EN || {}, {
+  // v5.7.0
+  "Corrector de gramática y estilo": "Grammar and style checker",
+  "Corrector de gramática y estilo sin conexión, en español y en inglés: marca errores como «porque» en vez de «por qué», concordancias («las casa»), puntuación y palabras confundidas, con el mismo subrayado que la ortografía. Un clic en la marca explica el error y propone cómo corregirlo; «Omitir» lo deja de marcar. Funciona sin internet, con las reglas de LanguageTool.": "Offline grammar and style checker, in Spanish and English: it flags mistakes like “an car” or “could of”, agreement (“these dogs is”), punctuation and confused words, with the same underline as spelling. Click a mark to see what’s wrong and how to fix it; “Ignore” stops marking it. Works without internet, with LanguageTool’s rules.",
+  "Panel derecho del Manuscrito: el apartado «Ortografía y gramática» lista también los errores de gramática y estilo del capítulo, cada uno con su explicación, sus sugerencias y «Omitir».": "Manuscript right panel: the “Spelling and grammar” section also lists the chapter’s grammar and style issues, each with its explanation, its suggestions and “Ignore”.",
+  "Cuadro de corrección nuevo, igual para ortografía y gramática: arriba el tipo de error, después las sugerencias (un clic la aplica) y «Omitir».": "New correction box, the same for spelling and grammar: the kind of error at the top, then the suggestions (one click applies it) and “Ignore”.",
+  "Configuración, Escaleta, Escenas y las fichas abren y responden más rápido.": "Settings, Outline, Scenes and entries open and respond faster.",
+  "Tramas: filtro por estado, buscador y subtítulo; las tramas aparecen en el buscador general y la trama principal se ve en la Escaleta.": "Plots: status filter, search box and subtitle; plots show up in the global search, and the main plot shows in the Outline.",
+  "Personajes, Tramas y Escenas: las tarjetas sin imagen muestran un ícono chico junto al nombre.": "Characters, Plots and Scenes: cards without an image show a small icon next to the name.",
+  "Manuscrito: el título del capítulo ya no muestra una raya al pasar el mouse o al escribirlo.": "Manuscript: the chapter title no longer shows a line when you hover over it or type in it.",
+  "«Naturalezas de personaje» abre Configuración en la pestaña Listas (antes abría General).": "“Character natures” opens Settings on the Lists tab (before, it opened General).",
   // v5.6.1
   "Colaboración en inglés": "Collaboration in English",
   "Colaboración con Havora en inglés: las secciones que puede cambiar cada persona, «Changed a paragraph» y el botón «Accept» de cada cambio ya salen en inglés (antes, en español o como «OK»).": "Collaboration with Havora in English: the sections each person can change, “Changed a paragraph” and the “Accept” button on each change now show in English (before, in Spanish or as “OK”).",
