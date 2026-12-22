@@ -1146,7 +1146,7 @@ footer{background:var(--sidebar);padding:32px 0}
       </div>
 
       <div class="plan-card featured">
-        <div class="plan-badge" id="premiumPlanBadge">Oferta de lanzamiento</div>
+        <div class="plan-badge" id="premiumPlanBadge">Oferta de Navidad</div>
         <div class="plan-name">Premium</div>
         <div class="plan-price" id="premiumPrice"><s class="price-was">$49</s> $39</div>
         <div class="plan-price-note" id="premiumNote">Pago único · de por vida</div>
@@ -1450,11 +1450,13 @@ function toggleFaq(btn) {
 // ── Compra Premium directa desde la web (sin pasar por la app) ──
 var PADDLE_WORKER_URL      = 'https://worldforge-paddle-validator.worldforge-support.workers.dev';
 var PADDLE_PRICE_LIFETIME  = 'pri_01kxs5869pz2p4yak6z63etqay';
-var PADDLE_DISCOUNT_LAUNCH = 'dsc_01kxez2y5hzjn6zvk6dvx77np6';
-var PADDLE_LAUNCH_DISCOUNT_END = '2026-08-31T23:59:59';
+// Oferta de Navidad (22-dic-2026): el precio de Paddle se bajó a $39 directamente (no hay código de descuento; el de
+// lanzamiento ya no existe, así que nunca se manda discountId). Hasta esta fecha la web muestra «$49 tachado, $39».
+// Al terminar, volver a poner el precio en $49 en Paddle: la web ya muestra $49 sola desde esa fecha.
+var PROMO_END = '2027-01-06T23:59:59';
 
 function launchDiscountActive() {
-  return new Date() < new Date(PADDLE_LAUNCH_DISCOUNT_END);
+  return new Date() < new Date(PROMO_END);
 }
 
 (function renderLaunchCountdown() {
@@ -1467,18 +1469,18 @@ function launchDiscountActive() {
     el.remove();
     return;
   }
-  var end = new Date(PADDLE_LAUNCH_DISCOUNT_END);
+  var end = new Date(PROMO_END);
   var days = Math.max(0, Math.ceil((end - new Date()) / 86400000));
-  el.textContent = days <= 1 ? hvT('Último día de oferta de lanzamiento') : hvT('Oferta de lanzamiento — quedan {n} días', { n: days });
+  el.textContent = days <= 1 ? hvT('Último día de la oferta de Navidad') : hvT('Oferta de Navidad: quedan {n} días', { n: days });
 })();
 
 (function renderCtaDiscountNote() {
   var el = document.getElementById('ctaDiscountNote');
   if (!el) return;
   if (!launchDiscountActive()) { el.remove(); return; }
-  var end = new Date(PADDLE_LAUNCH_DISCOUNT_END);
+  var end = new Date(PROMO_END);
   var days = Math.max(0, Math.ceil((end - new Date()) / 86400000));
-  el.innerHTML = hvT('¿Ya la probaste? Llévate Premium a <strong>$39 de por vida</strong> — quedan {n} días de la oferta de lanzamiento. <a href="#planes">Ver planes →</a>', { n: days });
+  el.innerHTML = hvT('Esta Navidad, Premium cuesta <strong>$39</strong> en lugar de $49, un solo pago y de por vida. Quedan {n} días. <a href="#planes">Ver planes →</a>', { n: days });
 })();
 
 async function buyPremium() {
@@ -1489,7 +1491,6 @@ async function buyPremium() {
   label.textContent = hvT('Abriendo pago…');
   try {
     var qs = 'priceId=' + encodeURIComponent(PADDLE_PRICE_LIFETIME);
-    if (launchDiscountActive()) qs += '&discountId=' + encodeURIComponent(PADDLE_DISCOUNT_LAUNCH);
     var res = await fetch(PADDLE_WORKER_URL + '/create-checkout?' + qs);
     var data = await res.json().catch(function(){ return {}; });
     if (data.error) throw new Error(data.error);
