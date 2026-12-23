@@ -3,6 +3,12 @@
 // Al publicar una versión nueva: sumar acá el título (changelog-tag) y cada cambio en inglés; si falta, se ve en
 // español. Las versiones anteriores a la 4.0 no tienen traducción y van dentro de <div data-i18n-es-only>.
 window.HV_EN = Object.assign(window.HV_EN || {}, {
+  // v5.9.1
+  "Panel de al lado del Manuscrito: las Tramas, con el estado, el logline, dónde empieza y termina cada una y sus escenas. La Escaleta muestra las tramas de cada escena, y el selector de «Qué ver al lado» está ordenado por grupos.": "Side panel in the Manuscript: Plots, with each one's status, logline, where it starts and ends, and its scenes. The Outline shows each scene's plots, and the «What to see on the side» picker is sorted into groups.",
+  "Mapa 3D, pestaña «Ver 2D»: agrandar la rosa de los vientos o el nombre con el mouse daba un error.": "3D map, «View 2D» tab: resizing the compass rose or the name with the mouse caused an error.",
+  "Mapa 3D como mapa de libro: los bosques salen en todas las zonas con árboles del 3D, también con poca densidad, en las laderas altas y donde pintaste árboles a mano.": "3D map as a book map: forests appear wherever the 3D map has trees, also at low density, on high slopes and where you painted trees by hand.",
+  "Las barras de desplazamiento tienen el mismo estilo en toda la app, también en las vistas previas de Maquetación y en los diálogos.": "Scrollbars look the same across the whole app, including the Layout previews and dialogs.",
+  "Tramas en el panel del Manuscrito": "Plots in the Manuscript side panel",
   // v5.9.0
   "Propuesta editorial y registro de escritura": "Book proposal and writing record",
   "Propuesta editorial renovada, con pasos como en Maquetación: elige para quién es (editorial, agencia o concurso), activa y ordena las secciones del dossier a la izquierda y mira la página al hacer clic en cada una. Para concursos, seudónimo y plica aparte. Se exporta en PDF o en Word, con aviso de lo que falta antes de exportar.": "Book proposal redesigned, with steps like in Layout: choose who it is for (publisher, agency or contest), turn on and order the dossier sections on the left, and see the page when you click each one. For contests, a pen name and a separate identification sheet. Export to PDF or Word, with a warning about what is missing before you export.",
